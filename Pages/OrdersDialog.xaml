@@ -1,0 +1,59 @@
+﻿<Window x:Class="ShoeShop.Pages.OrdersDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ShoeShop.Pages"
+        mc:Ignorable="d"
+        Title="Заказы" Height="500" Width="700" 
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="AdminPanel" Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <Button x:Name="AddOrderBtn" Content="Добавить заказ" Width="120" Margin="0,0,10,0" Click="AddOrderBtn_Click"/>
+            <Button x:Name="DeleteOrderBtn" Content="Удалить заказ" Width="120" Click="DeleteOrderBtn_Click"/>
+        </StackPanel>
+
+        <ListBox x:Name="OrdersListBox" Grid.Row="1" MouseDoubleClick="OrdersListBox_MouseDoubleClick"
+                 HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="2" Margin="0,5" Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock FontWeight="Bold" Text="{Binding AccessCode, StringFormat='Артикул заказа: {0}'}" />
+                                <TextBlock Text="{Binding Statuses.Name, StringFormat='Статус заказа: {0}'}" />
+
+                                <TextBlock>
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="Адрес пункта выдачи: {0}, {1}, {2}, {3}">
+                                            <Binding Path="Addresses.Town"/>
+                                            <Binding Path="Addresses.Streets.Name"/>
+                                            <Binding Path="Addresses.HouseNumber"/>
+                                            <Binding Path="Addresses.PostalCode"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+
+                                <TextBlock Text="{Binding OrderDate, StringFormat='Дата заказа: {0:dd.MM.yyyy}'}" />
+                            </StackPanel>
+
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Padding="10" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding DeliveryDate, StringFormat='Дата доставки: {0:dd.MM.yyyy}'}" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>

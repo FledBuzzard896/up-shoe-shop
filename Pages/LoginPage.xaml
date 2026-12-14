@@ -1,0 +1,35 @@
+﻿<Page x:Class="ShoeShop.Pages.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ShoeShop.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Style="{StaticResource PageStyle}"
+      Title="Авторизация">
+
+    <Grid>
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Логин:" Margin="0,0,10,10" Grid.Column="0" Grid.Row="0" Style="{StaticResource TextStyle}"/>
+            <TextBox x:Name="LoginTBox" Width="150" Margin="0,0,0,10" Grid.Column="1" Grid.Row="0" Style="{StaticResource TextBoxStyle}"/>
+
+            <TextBlock Text="Пароль:" Margin="0,0,10,0" Grid.Column="0" Grid.Row="1" Style="{StaticResource TextStyle}"/>
+            <TextBox x:Name="PasswordTBox" Width="150" Grid.Column="1" Grid.Row="1" Style="{StaticResource TextBoxStyle}"/>
+
+            <Button x:Name="LogInUser" Margin="0,15,0,0" Grid.ColumnSpan="2" Grid.Row="2" Content="Войти" Width="150" Click="LogInUser_Click" Style="{StaticResource ButtonStyle}"/>
+            <Button x:Name="LogInGuest" Margin="0,5,0,0" Grid.ColumnSpan="2" Grid.Row="3" Content="Войти без аккаунта" Width="150" Click="LogInGuest_Click" Style="{StaticResource ButtonStyle}"/>
+        </Grid>
+    </Grid>
+</Page>

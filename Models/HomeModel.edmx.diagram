@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e1bf03d0e1db40bfbd94af7bd161ee1f" Name="Diagram1" ZoomLevel="94">
+        <EntityTypeShape EntityType="DBModel.Addresses" Width="1.5" PointX="12.625" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Categories" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Dealers" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Inventory" Width="1.5" PointX="5.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Manufacturers" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.OrderDetails" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Orders" Width="1.5" PointX="7.625" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Products" Width="1.5" PointX="3" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.ProductTypes" Width="1.5" PointX="0.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Roles" Width="1.5" PointX="14.625" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Statuses" Width="1.5" PointX="8.375" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Streets" Width="1.5" PointX="8.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBModel.Users" Width="1.5" PointX="17.875" PointY="5.375" IsExpanded="true" />
+        <AssociationConnector Association="DBModel.FK_Addresses_Streets" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Orders_Addresses" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Products_Dealers" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Inventory_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_OrderDetails_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_OrderDetails_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Orders_Statuses" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Products_ProductTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="DBModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

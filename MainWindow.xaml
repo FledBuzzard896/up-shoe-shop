@@ -1,0 +1,40 @@
+﻿<Window x:Class="ShoeShop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ShoeShop"
+        mc:Ignorable="d"
+        Style="{StaticResource MainWindowStyle}"
+        Title="Магазин обуви - ShoeShop" 
+        MinHeight="550" MinWidth="900"
+        Height="600" Width="950">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBgBrush}" Padding="10">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BackButton" Content="← Назад" Style="{StaticResource ButtonStyle}" Margin="0,0,15,0" Visibility="Collapsed" Click="BackButton_Click"/>
+                    <TextBlock Text="ShoeShop" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="UserFullNameTextBlock" 
+                               Text="Пользователь: Гость" 
+                               VerticalAlignment="Center" Margin="0,0,15,0"
+                               FontFamily="{StaticResource AppFont}"/>
+
+                    <Button x:Name="LogoutButton" Content="Выйти" 
+                            Style="{StaticResource ButtonStyle}" 
+                            Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden" />
+    </Grid>
+</Window>
