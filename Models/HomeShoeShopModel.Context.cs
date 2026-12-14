@@ -13,10 +13,10 @@ namespace ShoeShop.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class DBEntities : DbContext
+    public partial class ShoeShopEntitiesHome : DbContext
     {
-        public DBEntities()
-            : base("name=DBEntities")
+        public ShoeShopEntitiesHome()
+            : base("name=ShoeShopEntitiesHome")
         {
         }
     

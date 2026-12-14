@@ -33,10 +33,10 @@ namespace ShoeShop.Pages
             _currentProduct = product;
             _isNew = (product == null);
 
-            TypeComboBox.ItemsSource = Core.Context.ProductTypes.ToList();
-            CategoryComboBox.ItemsSource = Core.Context.Categories.ToList();
-            ManufacturerComboBox.ItemsSource = Core.Context.Manufacturers.ToList();
-            DealerComboBox.ItemsSource = Core.Context.Dealers.ToList();
+            TypeComboBox.ItemsSource = Core.ContextHome.ProductTypes.ToList();
+            CategoryComboBox.ItemsSource = Core.ContextHome.Categories.ToList();
+            ManufacturerComboBox.ItemsSource = Core.ContextHome.Manufacturers.ToList();
+            DealerComboBox.ItemsSource = Core.ContextHome.Dealers.ToList();
 
             InitForm();
         }
@@ -57,17 +57,17 @@ namespace ShoeShop.Pages
                 IdTBox.Text = _currentProduct.ID.ToString();
                 ArticleTBox.Text = _currentProduct.Article;
 
-                TypeComboBox.SelectedItem = Core.Context.ProductTypes.FirstOrDefault(t => t.ID == _currentProduct.TypeID);
-                CategoryComboBox.SelectedItem = Core.Context.Categories.FirstOrDefault(c => c.ID == _currentProduct.CategoryID);
-                ManufacturerComboBox.SelectedItem = Core.Context.Manufacturers.FirstOrDefault(m => m.ID == _currentProduct.ManufacturerID);
-                DealerComboBox.SelectedItem = Core.Context.Dealers.FirstOrDefault(d => d.ID == _currentProduct.DealerID);
+                TypeComboBox.SelectedItem = Core.ContextHome.ProductTypes.FirstOrDefault(t => t.ID == _currentProduct.TypeID);
+                CategoryComboBox.SelectedItem = Core.ContextHome.Categories.FirstOrDefault(c => c.ID == _currentProduct.CategoryID);
+                ManufacturerComboBox.SelectedItem = Core.ContextHome.Manufacturers.FirstOrDefault(m => m.ID == _currentProduct.ManufacturerID);
+                DealerComboBox.SelectedItem = Core.ContextHome.Dealers.FirstOrDefault(d => d.ID == _currentProduct.DealerID);
 
                 DescriptionTBox.Text = _currentProduct.Description;
                 PriceTBox.Text = _currentProduct.Price?.ToString();
                 UnitTBox.Text = _currentProduct.Unit;
                 DiscountTBox.Text = (_currentProduct.Discount ?? 0).ToString();
 
-                double totalCount = Core.Context.Inventory.Where(i => i.ProductID == _currentProduct.ID).ToList().Sum(i => i.Count ?? 0);
+                double totalCount = Core.ContextHome.Inventory.Where(i => i.ProductID == _currentProduct.ID).ToList().Sum(i => i.Count ?? 0);
                 QuantityTBox.Text = totalCount.ToString();
 
                 LoadPreviewImage(_currentProduct.Image);
@@ -160,8 +160,8 @@ namespace ShoeShop.Pages
             {
                 if (_isNew)
                 {
-                    _currentProduct = new Products { ID = (Core.Context.Products.Max(p => (double?)p.ID) ?? 0) + 1 };
-                    Core.Context.Products.Add(_currentProduct);
+                    _currentProduct = new Products { ID = (Core.ContextHome.Products.Max(p => (double?)p.ID) ?? 0) + 1 };
+                    Core.ContextHome.Products.Add(_currentProduct);
                 }
                 _currentProduct.Article = ArticleTBox.Text.Trim();
                 _currentProduct.TypeID = ((ProductTypes)TypeComboBox.SelectedItem).ID;
@@ -185,10 +185,10 @@ namespace ShoeShop.Pages
                     }
                 }
 
-                var invRecords = Core.Context.Inventory.Where(i => i.ProductID == _currentProduct.ID).ToList();
+                var invRecords = Core.ContextHome.Inventory.Where(i => i.ProductID == _currentProduct.ID).ToList();
                 if (invRecords.Count == 0)
                 {
-                    Core.Context.Inventory.Add(new Inventory { ID = (Core.Context.Inventory.Max(i => (double?)i.ID) ?? 0) + 1, ProductID = _currentProduct.ID, Size = 40, Count = quantity });
+                    Core.ContextHome.Inventory.Add(new Inventory { ID = (Core.ContextHome.Inventory.Max(i => (double?)i.ID) ?? 0) + 1, ProductID = _currentProduct.ID, Size = 40, Count = quantity });
                 }
                 else
                 {
@@ -196,7 +196,7 @@ namespace ShoeShop.Pages
                     for (int k = 1; k < invRecords.Count; k++) invRecords[k].Count = 0;
                 }
 
-                Core.Context.SaveChanges();
+                Core.ContextHome.SaveChanges();
                 MessageBox.Show("Данные товара успешно сохранены.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
                 this.DialogResult = true;
             }

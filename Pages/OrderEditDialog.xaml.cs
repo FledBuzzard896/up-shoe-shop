@@ -27,8 +27,8 @@ namespace ShoeShop.Pages
             InitializeComponent();
             _currentOrder = order;
 
-            StatusComboBox.ItemsSource = Core.Context.Statuses.ToList();
-            AddressComboBox.ItemsSource = Core.Context.Addresses.ToList();
+            StatusComboBox.ItemsSource = Core.ContextHome.Statuses.ToList();
+            AddressComboBox.ItemsSource = Core.ContextHome.Addresses.ToList();
 
             if (_currentOrder != null)
             {
@@ -52,12 +52,12 @@ namespace ShoeShop.Pages
                 {
                     _currentOrder = new Orders();
 
-                    if (Core.Context.Orders.Any())
-                        _currentOrder.ID = Core.Context.Orders.Max(o => o.ID) + 1;
+                    if (Core.ContextHome.Orders.Any())
+                        _currentOrder.ID = Core.ContextHome.Orders.Max(o => o.ID) + 1;
                     else
                         _currentOrder.ID = 1; 
 
-                    Core.Context.Orders.Add(_currentOrder);
+                    Core.ContextHome.Orders.Add(_currentOrder);
                     _currentOrder.ClientID = Core.CurrentUser.ID;
                 }
 
@@ -90,7 +90,7 @@ namespace ShoeShop.Pages
                 _currentOrder.OrderDate = OrderDatePicker.SelectedDate;
                 _currentOrder.DeliveryDate = DeliveryDatePicker.SelectedDate;
 
-                Core.Context.SaveChanges();
+                Core.ContextHome.SaveChanges();
 
                 DialogResult = true;
                 Close();

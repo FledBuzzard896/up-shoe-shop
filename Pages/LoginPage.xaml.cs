@@ -22,7 +22,7 @@ namespace ShoeShop.Pages
 
             try
             {
-                var user = Core.Context.Users.FirstOrDefault(x => x.Login.ToLower() == LoginTBox.Text.ToLower().Trim());
+                var user = Core.ContextHome.Users.FirstOrDefault(x => x.Login.ToLower() == LoginTBox.Text.ToLower().Trim());
 
                 if (user == null || user.Password != PasswordTBox.Text.Trim())
                 {

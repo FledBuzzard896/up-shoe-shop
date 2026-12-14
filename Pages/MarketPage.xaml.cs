@@ -53,7 +53,7 @@ namespace ShoeShop.Pages
         private void LoadDealers()
         {
             var dealers = new List<Dealers> { new Dealers { ID = 0, Name = "Все поставщики" } };
-            dealers.AddRange(Core.Context.Dealers.ToList());
+            dealers.AddRange(Core.ContextHome.Dealers.ToList());
             DealerComboBox.ItemsSource = dealers;
             DealerComboBox.SelectedIndex = 0;
         }
@@ -87,7 +87,7 @@ namespace ShoeShop.Pages
         {
             try
             {
-                var products = Core.Context.Products
+                var products = Core.ContextHome.Products
                     .Include(p => p.Categories)
                     .Include(p => p.Manufacturers)
                     .Include(p => p.Dealers)
@@ -208,7 +208,7 @@ namespace ShoeShop.Pages
 
             Products selectedProduct = selectedItem.Product;
 
-            if (Core.Context.OrderDetails.Any(od => od.ProductID == selectedProduct.ID))
+            if (Core.ContextHome.OrderDetails.Any(od => od.ProductID == selectedProduct.ID))
             {
                 MessageBox.Show("Невозможно удалить выбранный товар, так как он присутствует в оформленных заказах.", "Удаление запрещено", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -223,14 +223,14 @@ namespace ShoeShop.Pages
                 {
                     string imageToDelete = selectedProduct.Image;
 
-                    var invItems = Core.Context.Inventory.Where(i => i.ProductID == selectedProduct.ID).ToList();
+                    var invItems = Core.ContextHome.Inventory.Where(i => i.ProductID == selectedProduct.ID).ToList();
                     foreach (var item in invItems)
                     {
-                        Core.Context.Inventory.Remove(item);
+                        Core.ContextHome.Inventory.Remove(item);
                     }
 
-                    Core.Context.Products.Remove(selectedProduct);
-                    Core.Context.SaveChanges();
+                    Core.ContextHome.Products.Remove(selectedProduct);
+                    Core.ContextHome.SaveChanges();
 
                     UpdateProductsList();
 

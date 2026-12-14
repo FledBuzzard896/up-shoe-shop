@@ -24,10 +24,10 @@ namespace ShoeShop.Pages
 
             MainGrid.DataContext = _item;
 
-            AddressComboBox.ItemsSource = Core.Context.Addresses.Include("Streets").ToList();
+            AddressComboBox.ItemsSource = Core.ContextHome.Addresses.Include("Streets").ToList();
 
             // Вычисляем максимально доступное количество товара на складе из таблицы Inventory
-            _maxAvailableCount = (int)Core.Context.Inventory
+            _maxAvailableCount = (int)Core.ContextHome.Inventory
                 .Where(i => i.ProductID == _item.ID)
                 .ToList()
                 .Sum(i => i.Count ?? 0);
@@ -92,7 +92,7 @@ namespace ShoeShop.Pages
             {
                 try
                 {
-                    var nextOrderId = (Core.Context.Orders.Max(o => (double?)o.ID) ?? 0) + 1;
+                    var nextOrderId = (Core.ContextHome.Orders.Max(o => (double?)o.ID) ?? 0) + 1;
                     var newOrder = new Orders
                     {
                         ID = nextOrderId,
@@ -104,7 +104,7 @@ namespace ShoeShop.Pages
                         StatusID = 2,
                     };
 
-                    var nextOrderDetailsId = (Core.Context.OrderDetails.Max(o => (double?)o.ID) ?? 0) + 1;
+                    var nextOrderDetailsId = (Core.ContextHome.OrderDetails.Max(o => (double?)o.ID) ?? 0) + 1;
                     var newOrderDetails = new OrderDetails
                     {
                         ID = nextOrderDetailsId,
@@ -113,12 +113,12 @@ namespace ShoeShop.Pages
                         Count = _count,
                     };
 
-                    Core.Context.Orders.Add(newOrder);
-                    Core.Context.OrderDetails.Add(newOrderDetails);
+                    Core.ContextHome.Orders.Add(newOrder);
+                    Core.ContextHome.OrderDetails.Add(newOrderDetails);
 
                     // Списываем купленное количество со склада в таблице Inventory
                     int remainingToDeduct = _count;
-                    var inventoryRows = Core.Context.Inventory
+                    var inventoryRows = Core.ContextHome.Inventory
                         .Where(i => i.ProductID == _item.ID && i.Count > 0)
                         .ToList();
 
@@ -132,7 +132,7 @@ namespace ShoeShop.Pages
                         remainingToDeduct -= take;
                     }
 
-                    Core.Context.SaveChanges();
+                    Core.ContextHome.SaveChanges();
 
                     MessageBox.Show($"Покупка совершена! Код получения: {newOrder.AccessCode}", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                     this.DialogResult = true;

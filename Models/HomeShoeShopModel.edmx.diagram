@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d6be881a80374d279d219992a563cafc" Name="Diagram1">
+        <EntityTypeShape EntityType="ShoeShopModelHome.Addresses" Width="1.5" PointX="0.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Categories" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Dealers" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Inventory" Width="1.5" PointX="5.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Manufacturers" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.OrderDetails" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Orders" Width="1.5" PointX="3" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Products" Width="1.5" PointX="3" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.ProductTypes" Width="1.5" PointX="0.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Roles" Width="1.5" PointX="1.5" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Statuses" Width="1.5" PointX="0.75" PointY="18.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Streets" Width="1.5" PointX="1.5" PointY="23.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.sysdiagrams" Width="1.5" PointX="5.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoeShopModelHome.Users" Width="1.5" PointX="0.75" PointY="26.125" IsExpanded="true" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Addresses_Streets" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Orders_Addresses" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Products_Dealers" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Inventory_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_OrderDetails_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_OrderDetails_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Orders_Statuses" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Products_ProductTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoeShopModelHome.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

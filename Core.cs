@@ -10,11 +10,11 @@ namespace ShoeShop
     internal class Core
     {
         public static Users CurrentUser = null;
-        public static DBEntities Context = new DBEntities();
+        public static ShoeShopEntitiesHome ContextHome = new ShoeShopEntitiesHome();
     }
 }
 
-/*
+/* Админ
  4np6se@mail.com
  AtnDjr
  */

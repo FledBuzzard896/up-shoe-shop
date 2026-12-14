@@ -176,61 +176,61 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\Addresses.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Categories.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Dealers.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\HomeModel.Context.cs">
+    <Compile Include="Models\HomeShoeShopModel.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>HomeModel.Context.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\HomeModel.cs">
+    <Compile Include="Models\HomeShoeShopModel.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\HomeModel.Designer.cs">
+    <Compile Include="Models\HomeShoeShopModel.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>HomeModel.edmx</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="Models\Inventory.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Manufacturers.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\OrderDetails.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Orders.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Products.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\ProductTypes.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Roles.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Statuses.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Streets.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\sysdiagrams.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Users.cs">
-      <DependentUpon>HomeModel.tt</DependentUpon>
+      <DependentUpon>HomeShoeShopModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Pages\DetailsDialog.xaml.cs">
       <DependentUpon>DetailsDialog.xaml</DependentUpon>
@@ -267,12 +267,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="Models\HomeModel.edmx">
+    <EntityDeploy Include="Models\HomeShoeShopModel.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>HomeModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>HomeShoeShopModel.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="Models\HomeModel.edmx.diagram">
-      <DependentUpon>HomeModel.edmx</DependentUpon>
+    <None Include="Models\HomeShoeShopModel.edmx.diagram">
+      <DependentUpon>HomeShoeShopModel.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -300,19 +300,19 @@
     <Resource Include="Images\picture.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Models\HomeModel.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>HomeModel.Context.cs</LastGenOutput>
-      <DependentUpon>HomeModel.edmx</DependentUpon>
-    </Content>
-    <Content Include="Models\HomeModel.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>HomeModel.edmx</DependentUpon>
-      <LastGenOutput>HomeModel.cs</LastGenOutput>
-    </Content>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+    <Content Include="Models\HomeShoeShopModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HomeShoeShopModel.edmx</DependentUpon>
+      <LastGenOutput>HomeShoeShopModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\HomeShoeShopModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HomeShoeShopModel.edmx</DependentUpon>
+      <LastGenOutput>HomeShoeShopModel.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

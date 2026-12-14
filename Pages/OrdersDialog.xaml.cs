@@ -34,7 +34,7 @@ namespace ShoeShop.Pages
 
         private void LoadData()
         {
-            OrdersListBox.ItemsSource = Core.Context.Orders
+            OrdersListBox.ItemsSource = Core.ContextHome.Orders
                 .Include(o => o.Statuses)
                 .Include(o => o.Addresses)
                 .Include("Addresses.Streets") 
@@ -77,18 +77,18 @@ namespace ShoeShop.Pages
                 {
                     try
                     {
-                        var orderDetails = Core.Context.OrderDetails.Where(od => od.OrderID == selectedOrder.ID).ToList();
+                        var orderDetails = Core.ContextHome.OrderDetails.Where(od => od.OrderID == selectedOrder.ID).ToList();
                         if (orderDetails.Any())
                         {
                             foreach (var detail in orderDetails)
                             {
-                                Core.Context.OrderDetails.Remove(detail);
+                                Core.ContextHome.OrderDetails.Remove(detail);
                             }
                         }
 
-                        Core.Context.Orders.Remove(selectedOrder);
+                        Core.ContextHome.Orders.Remove(selectedOrder);
 
-                        Core.Context.SaveChanges();
+                        Core.ContextHome.SaveChanges();
 
                         LoadData();
                     }
