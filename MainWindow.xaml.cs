@@ -16,13 +16,11 @@ namespace ShoeShop
 
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
-            // Обновляем заголовок главного окна в соответствии с текущей страницей
             if (e.Content is Page page && !string.IsNullOrWhiteSpace(page.Title))
             {
                 this.Title = $"ShoeShop — {page.Title}";
             }
 
-            // Показываем кнопку «Назад», если есть история переходов и это не экран входа
             BackButton.Visibility = (MainFrame.CanGoBack && !(e.Content is LoginPage))
                 ? Visibility.Visible
                 : Visibility.Collapsed;

@@ -136,7 +136,12 @@ namespace ShoeShop.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при обновлении списка товаров: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    $"Ошибка при обновлении списка товаров: {ex.Message}", 
+                    "Ошибка", 
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
             }
         }
 
@@ -160,7 +165,12 @@ namespace ShoeShop.Pages
 
                 if (Core.CurrentUser == null)
                 {
-                    MessageBox.Show(Application.Current.MainWindow, "Войдите в аккаунт, чтобы купить товар.", "Отказано в доступе", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(
+                        "Войдите в аккаунт, чтобы купить товар.",
+                        "Отказано в доступе",
+                        MessageBoxButton.OK, 
+                        MessageBoxImage.Error
+                    );
                     return;
                 }
 
@@ -179,7 +189,12 @@ namespace ShoeShop.Pages
         {
             if (_isEditWindowOpen)
             {
-                MessageBox.Show("Окно редактирования товара уже открыто. Закройте текущее окно перед открытием нового.", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Окно редактирования товара уже открыто. Закройте текущее окно перед открытием нового.", 
+                    "Предупреждение", 
+                    MessageBoxButton.OK, 
+                    MessageBoxImage.Warning
+                );
                 return;
             }
 
@@ -202,7 +217,12 @@ namespace ShoeShop.Pages
         {
             if (!(ProductsListBox.SelectedItem is ProductDisplayItem selectedItem))
             {
-                MessageBox.Show("Выберите товар из списка, который хотите удалить.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(
+                    "Выберите товар из списка, который хотите удалить.", 
+                    "Информация", 
+                    MessageBoxButton.OK, 
+                    MessageBoxImage.Information
+                );
                 return;
             }
 
@@ -210,12 +230,21 @@ namespace ShoeShop.Pages
 
             if (Core.ContextHome.OrderDetails.Any(od => od.ProductID == selectedProduct.ID))
             {
-                MessageBox.Show("Невозможно удалить выбранный товар, так как он присутствует в оформленных заказах.", "Удаление запрещено", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    "Невозможно удалить выбранный товар, так как он присутствует в оформленных заказах.", 
+                    "Удаление запрещено",
+                    MessageBoxButton.OK, 
+                    MessageBoxImage.Error
+                );
                 return;
             }
 
-            var result = MessageBox.Show($"Вы действительно хотите безвозвратно удалить товар «{selectedProduct.Article}»?",
-                "Подтверждение удаления", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            var result = MessageBox.Show(
+                $"Вы действительно хотите безвозвратно удалить товар «{selectedProduct.Article}»?",
+                "Подтверждение удаления",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning
+            );
 
             if (result == MessageBoxResult.Yes)
             {
@@ -239,11 +268,21 @@ namespace ShoeShop.Pages
                         File.Delete(imageToDelete);
                     }
 
-                    MessageBox.Show("Товар успешно удалён из базы данных.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(
+                        "Товар успешно удалён из базы данных.", 
+                        "Информация",
+                        MessageBoxButton.OK, 
+                        MessageBoxImage.Information
+                    );
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка при удалении товара: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(
+                        $"Ошибка при удалении товара: {ex.Message}", 
+                        "Ошибка", 
+                        MessageBoxButton.OK, 
+                        MessageBoxImage.Error
+                    );
                 }
             }
         }

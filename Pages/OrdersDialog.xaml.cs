@@ -55,7 +55,12 @@ namespace ShoeShop.Pages
             }
             else if (OrdersListBox.SelectedItem is Orders)
             {
-                MessageBox.Show("Только администратор может редактировать заказы.", "Отказано в доступе", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Только администратор может редактировать заказы.", 
+                    "Отказано в доступе",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
             }
         }
 
@@ -72,7 +77,11 @@ namespace ShoeShop.Pages
         {
             if (OrdersListBox.SelectedItem is Orders selectedOrder)
             {
-                var result = MessageBox.Show($"Удалить заказ {selectedOrder.AccessCode}?", "Подтверждение", MessageBoxButton.YesNo);
+                var result = MessageBox.Show(
+                    $"Удалить заказ {selectedOrder.AccessCode}?", 
+                    "Подтверждение", 
+                    MessageBoxButton.YesNo
+                );
                 if (result == MessageBoxResult.Yes)
                 {
                     try
@@ -94,7 +103,12 @@ namespace ShoeShop.Pages
                     }
                     catch (System.Exception ex)
                     {
-                        MessageBox.Show("Ошибка при удалении: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(
+                            "Ошибка при удалении: " + ex.Message, 
+                            "Ошибка",
+                            MessageBoxButton.OK, 
+                            MessageBoxImage.Error
+                        );
                     }
                 }
             }

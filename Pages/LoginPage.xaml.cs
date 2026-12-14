@@ -16,7 +16,12 @@ namespace ShoeShop.Pages
         {
             if (string.IsNullOrWhiteSpace(LoginTBox.Text) || string.IsNullOrWhiteSpace(PasswordTBox.Text))
             {
-                MessageBox.Show(Application.Current.MainWindow, "Введите логин и пароль для входа в систему.", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show( 
+                    "Введите логин и пароль для входа в систему.", 
+                    "Предупреждение",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
                 return;
             }
 
@@ -26,7 +31,12 @@ namespace ShoeShop.Pages
 
                 if (user == null || user.Password != PasswordTBox.Text.Trim())
                 {
-                    MessageBox.Show(Application.Current.MainWindow, "Неверный логин или пароль. Проверьте правильность введённых данных.", "Ошибка авторизации", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(
+                        "Неверный логин или пароль. Проверьте правильность введённых данных.", 
+                        "Ошибка авторизации", 
+                        MessageBoxButton.OK, 
+                        MessageBoxImage.Error
+                    );
                     return;
                 }
 
@@ -40,7 +50,12 @@ namespace ShoeShop.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show(Application.Current.MainWindow, $"Ошибка подключения к базе данных: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    $"Ошибка подключения к базе данных: {ex.Message}", 
+                    "Ошибка", 
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
             }
         }
 

@@ -67,7 +67,12 @@ namespace ShoeShop.Pages
                 }
                 else
                 {
-                    MessageBox.Show("Артикул должен быть числом!", "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(
+                        "Артикул должен быть числом!",
+                        "Ошибка ввода", 
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning
+                    );
                     return;
                 }
 
@@ -75,7 +80,12 @@ namespace ShoeShop.Pages
                     _currentOrder.StatusID = Convert.ToDouble(StatusComboBox.SelectedValue);
                 else
                 {
-                    MessageBox.Show("Выберите статус заказа!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(
+                        "Выберите статус заказа!", 
+                        "Ошибка",
+                        MessageBoxButton.OK, 
+                        MessageBoxImage.Warning
+                    );
                     return;
                 }
 
@@ -83,7 +93,12 @@ namespace ShoeShop.Pages
                     _currentOrder.PvzAddressID = Convert.ToDouble(AddressComboBox.SelectedValue);
                 else
                 {
-                    MessageBox.Show("Выберите адрес выдачи!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(
+                        "Выберите адрес выдачи!", 
+                        "Ошибка", 
+                        MessageBoxButton.OK, 
+                        MessageBoxImage.Warning
+                    );
                     return;
                 }
 
@@ -97,7 +112,12 @@ namespace ShoeShop.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Общая ошибка:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    "Общая ошибка:\n" + ex.Message, 
+                    "Ошибка", 
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
             }
         }
     }

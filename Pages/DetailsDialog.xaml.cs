@@ -39,8 +39,12 @@ namespace ShoeShop.Pages
         {
             if (_count >= _maxAvailableCount)
             {
-                MessageBox.Show($"Нельзя выбрать больше {_maxAvailableCount} шт. — это максимальное количество данного товара на складе.",
-                    "Ограничение количества", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    $"Нельзя выбрать больше {_maxAvailableCount} шт. — это максимальное количество данного товара на складе.",
+                    "Ограничение количества",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
                 return;
             }
 
@@ -83,8 +87,12 @@ namespace ShoeShop.Pages
         {
             if (_maxAvailableCount <= 0 || _count > _maxAvailableCount)
             {
-                MessageBox.Show($"Недостаточно товара на складе. Доступно для заказа: {_maxAvailableCount} шт.",
-                    "Ошибка оформления", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    $"Недостаточно товара на складе. Доступно для заказа: {_maxAvailableCount} шт.",
+                    "Ошибка оформления",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
                 return;
             }
 
@@ -134,17 +142,31 @@ namespace ShoeShop.Pages
 
                     Core.ContextHome.SaveChanges();
 
-                    MessageBox.Show($"Покупка совершена! Код получения: {newOrder.AccessCode}", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(
+                        $"Покупка совершена! Код получения: {newOrder.AccessCode}", 
+                        "Успех",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information
+                    );
                     this.DialogResult = true;
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка при оформлении заказа: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(
+                        $"Ошибка при оформлении заказа: {ex.Message}", 
+                        "Ошибка",
+                        MessageBoxButton.OK, 
+                        MessageBoxImage.Error
+                    );
                 }
             }
             else
             {
-                MessageBox.Show("Пожалуйста, выберите адрес ПВЗ из списка!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Пожалуйста, выберите адрес ПВЗ из списка!", 
+                    "Ошибка", 
+                    MessageBoxButton.OK, 
+                    MessageBoxImage.Error
+                );
             }
         }
     }
